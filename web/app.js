@@ -51,6 +51,7 @@ function icon(name) {
 function setStatus(text, error = false) {
   byId('status').textContent = text;
   byId('status').classList.toggle('error', error);
+  byId('status').dataset.state = error ? 'error' : /…$/.test(text) || text === 'Unsaved changes' ? 'pending' : text === 'Saved' ? 'saved' : 'idle';
 }
 
 function notice(error, conflict = false) {
